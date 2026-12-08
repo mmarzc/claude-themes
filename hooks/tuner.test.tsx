@@ -6,7 +6,7 @@ const CITIES = ERAS.filter(each => each.band === 'cities').map(each => each.id)
 const lastScene = (looks: string[]) => /"scene":"([^"]+)"/.exec(looks[looks.length - 1] ?? '')?.[1]
 
 const BAND = {
-  plugin: 'walnut-synth',
+  plugin: 'themes-for-claude',
   component: 'AbovePrompt',
   requestId: 'band',
   props: {
@@ -21,7 +21,7 @@ const BAND = {
 } as const
 
 const PANE = {
-  plugin: 'walnut-synth',
+  plugin: 'themes-for-claude',
   component: 'Pane',
   requestId: 'walnut-guide',
   props: {
@@ -258,7 +258,7 @@ test('the right-click menu changes theme and opens the guide and the souvenir', 
   on('clock.after', () => ({ value: undefined }))
 
   const menu = await $.ui.mount({
-    plugin: 'walnut-synth',
+    plugin: 'themes-for-claude',
     component: 'ContextMenu',
     requestId: 'menu',
     surface: 'desktop',

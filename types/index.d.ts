@@ -6,7 +6,7 @@ export type ToolFamily = 'read' | 'shell' | 'edit' | 'web' | 'agent' | 'other'
 
 declare module 'claude-code' {
   interface PluginState {
-    'walnut-synth': {
+    'themes-for-claude': {
       /** The theme on screen, by id, such as 'e1970' or 'tokyo'. */
       theme: string
       /** How often the theme changes on its own; 0 holds it. */

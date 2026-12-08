@@ -54,13 +54,13 @@ backdrop; **Reduce Motion** holds every scene still.
 At the prompt of a terminal session:
 
 ```
-/plugin install walnut-synth --marketplace mmarzc/claude-themes
+/plugin install themes-for-claude --marketplace mmarzc/claude-themes
 ```
 
 From a shell:
 
 ```bash
-claude plugin install walnut-synth --marketplace mmarzc/claude-themes
+claude plugin install themes-for-claude --marketplace mmarzc/claude-themes
 ```
 
 Answer `y` to add the marketplace, then choose the user scope so every new session has it.
@@ -71,7 +71,7 @@ If you were invited to a private copy of this repository, installing also needs 
 credential for github.com on your machine (an SSH key, or `gh auth login` then
 `gh auth setup-git`).
 
-`claude plugin uninstall walnut-synth` removes it.
+`claude plugin uninstall themes-for-claude` removes it.
 
 ## What it touches
 

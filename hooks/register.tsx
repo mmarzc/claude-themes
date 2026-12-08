@@ -14,7 +14,7 @@ import type { Session } from './souvenir.js'
 import { cityTime } from './zones.js'
 
 // ------------------------------------------------------------------ state
-const PLUGIN = 'walnut-synth'
+const PLUGIN = 'themes-for-claude'
 const GUIDE = 'walnut-guide'
 const SOUVENIR = 'walnut-souvenir'
 // Where the theme is remembered between sessions, in the mod's own store.
@@ -51,17 +51,17 @@ const drawableScene = ($: EngineInterface, era: Era, layered: string): string | 
 }
 
 // The theme on screen, by id; '' until the session has picked one.
-const theme = atom({ plugin: 'walnut-synth', key: 'theme' } as const, '')
-const drift = atom({ plugin: 'walnut-synth', key: 'drift' } as const, 0 as Rpm)
-const clips = atom({ plugin: 'walnut-synth', key: 'clips' } as const, true)
-const volume = atom({ plugin: 'walnut-synth', key: 'volume' } as const, 1)
-const turns = atom({ plugin: 'walnut-synth', key: 'turns' } as const, 0)
-const tools = atom({ plugin: 'walnut-synth', key: 'tools' } as const, 0)
-const errors = atom({ plugin: 'walnut-synth', key: 'errors' } as const, 0)
-const tick = atom({ plugin: 'walnut-synth', key: 'tick' } as const, 0)
+const theme = atom({ plugin: 'themes-for-claude', key: 'theme' } as const, '')
+const drift = atom({ plugin: 'themes-for-claude', key: 'drift' } as const, 0 as Rpm)
+const clips = atom({ plugin: 'themes-for-claude', key: 'clips' } as const, true)
+const volume = atom({ plugin: 'themes-for-claude', key: 'volume' } as const, 1)
+const turns = atom({ plugin: 'themes-for-claude', key: 'turns' } as const, 0)
+const tools = atom({ plugin: 'themes-for-claude', key: 'tools' } as const, 0)
+const errors = atom({ plugin: 'themes-for-claude', key: 'errors' } as const, 0)
+const tick = atom({ plugin: 'themes-for-claude', key: 'tick' } as const, 0)
 const NO_CALLS: Record<ToolFamily, number> = { read: 0, shell: 0, edit: 0, web: 0, agent: 0, other: 0 }
-const tally = atom({ plugin: 'walnut-synth', key: 'tally' } as const, NO_CALLS)
-const visited = atom({ plugin: 'walnut-synth', key: 'visited' } as const, [] as string[])
+const tally = atom({ plugin: 'themes-for-claude', key: 'tally' } as const, NO_CALLS)
+const visited = atom({ plugin: 'themes-for-claude', key: 'visited' } as const, [] as string[])
 
 // ------------------------------------------------------------------ the bands
 const ALL_BANDS: readonly { id: Band; label: string }[] = [
@@ -602,21 +602,25 @@ export const register: Register = on => {
     const hasClips = await read($, clips)
     const level = await read($, volume)
     const { Box, Button, Select } = $.ui.resolve(e)
+    // A quiet frame on the app's own border colour; the row wraps group by group, so at any
+    // window width every control stays whole and nothing runs past the edge.
     const framed =
       e.surface === 'desktop' || e.surface === 'mobile'
-        ? ({ backgroundColor: 'surface-2', borderStyle: 'round', borderColor: 'border-accent', paddingX: 'sm', paddingY: 'xs' } as const)
+        ? ({ backgroundColor: 'surface-2', borderStyle: 'round', borderColor: 'border', paddingX: 'sm', paddingY: 'xs' } as const)
         : {}
 
     return (
-      <Box key="walnut-row" flexDirection="row" gap="md" alignItems="center" flexWrap="wrap" {...framed}>
-        <Box key="walnut-themes" flexDirection="row" gap="xs" alignItems="center">
+      <Box key="themes-row" flexDirection="row" columnGap="md" rowGap="xs" alignItems="center" flexWrap="wrap" {...framed}>
+        <Box key="themes-band" flexDirection="row" alignItems="center">
           <Select key="band" label="Category" options={BAND_OPTIONS} value={band} onSelect={id => void pickBand($, id)} />
+        </Box>
+        <Box key="themes-theme" flexDirection="row" gap="xs" alignItems="center">
           {hasSteps ? <Button key="theme-prev" label="‹" plain onPress={() => tune($, step(era, -1), 'person')} /> : null}
           <Select key="theme" label="Theme" options={themeOptions(band)} value={era.id} onSelect={id => void pick($, id)} />
           {hasSteps ? <Button key="theme-next" label="›" plain onPress={() => tune($, step(era, 1), 'person')} /> : null}
-          <Button key="row-guide" label="All themes" onPress={() => openGuide($)} />
         </Box>
-        <Box key="walnut-sound" flexDirection="row" gap="xs" alignItems="center">
+        <Box key="themes-tools" flexDirection="row" gap="xs" alignItems="center">
+          <Button key="row-guide" label="All themes" onPress={() => openGuide($)} />
           <Button
             key="row-sound"
             label={hasClips ? 'Sound: on' : 'Sound: off'}
