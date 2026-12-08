@@ -1,0 +1,9 @@
+export declare const WINDOW: string
+export declare const STARS: string
+export declare const BRIGHT: string
+export declare const LINES: string
+export declare const CLUSTER: string
+export declare const CLOUDS: string
+export declare const HILLS_FAR: string
+export declare const HILLS_NEAR: string
+export declare const VILLAGE: string

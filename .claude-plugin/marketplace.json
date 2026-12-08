@@ -1,0 +1,5 @@
+{
+  "name": "claude-themes",
+  "owner": { "name": "mmarzc" },
+  "plugins": [{ "name": "walnut-synth", "source": "./" }]
+}
