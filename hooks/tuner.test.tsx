@@ -121,7 +121,7 @@ test('the row carries the sound switch and its volume, and keeps both for next t
   const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
   // The guide is a press away, and the sound switch says what it is.
   expect(await ui.find({ type: 'Button', key: 'row-guide' })).toBeDefined()
-  expect((await ui.find({ type: 'Button', key: 'row-sound' }))?.text).toContain('Sound: on')
+  expect((await ui.find({ type: 'Button', key: 'row-sound' }))?.text).toContain('Sound on')
   expect((await ui.find({ type: 'Select', key: 'row-volume' }))?.props.value).toBe('full')
 
   // A quieter step plays its click at the lower level, and is kept.
@@ -131,7 +131,7 @@ test('the row carries the sound switch and its volume, and keeps both for next t
 
   // Off: the volume steps go, nothing more plays, and the choice is kept.
   await ui.press({ key: 'row-sound' })
-  expect((await ui.find({ type: 'Button', key: 'row-sound' }))?.text).toContain('Sound: off')
+  expect((await ui.find({ type: 'Button', key: 'row-sound' }))?.text).toContain('Sound off')
   expect(await ui.find({ type: 'Select', key: 'row-volume' })).toBeUndefined()
   expect(saved).toContain('sound=false')
   const count = played.length

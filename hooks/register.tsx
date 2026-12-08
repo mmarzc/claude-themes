@@ -602,33 +602,22 @@ export const register: Register = on => {
     const hasClips = await read($, clips)
     const level = await read($, volume)
     const { Box, Button, Select } = $.ui.resolve(e)
-    // A quiet frame on the app's own border colour; the row wraps group by group, so at any
-    // window width every control stays whole and nothing runs past the edge.
-    const framed =
-      e.surface === 'desktop' || e.surface === 'mobile'
-        ? ({ backgroundColor: 'surface-2', borderStyle: 'round', borderColor: 'border', paddingX: 'sm', paddingY: 'xs' } as const)
-        : {}
-
+    // One clean line with no frame: the theme controls on the left, the guide and sound on the
+    // right. The two groups wrap as wholes, so a narrow window stacks them instead of cutting
+    // either off. Nothing is filled or outlined; the app's own controls carry the look.
     return (
-      <Box key="themes-row" flexDirection="row" columnGap="md" rowGap="xs" alignItems="center" flexWrap="wrap" {...framed}>
-        <Box key="themes-band" flexDirection="row" alignItems="center">
-          <Select key="band" label="Category" options={BAND_OPTIONS} value={band} onSelect={id => void pickBand($, id)} />
-        </Box>
-        <Box key="themes-theme" flexDirection="row" gap="xs" alignItems="center">
+      <Box key="themes-row" flexDirection="row" justifyContent="space-between" alignItems="center" flexWrap="wrap" columnGap="md" rowGap="xs">
+        <Box key="themes-pick" flexDirection="row" gap="xs" alignItems="center">
+          <Select key="band" options={BAND_OPTIONS} value={band} onSelect={id => void pickBand($, id)} />
           {hasSteps ? <Button key="theme-prev" label="‹" plain onPress={() => tune($, step(era, -1), 'person')} /> : null}
-          <Select key="theme" label="Theme" options={themeOptions(band)} value={era.id} onSelect={id => void pick($, id)} />
+          <Select key="theme" options={themeOptions(band)} value={era.id} onSelect={id => void pick($, id)} />
           {hasSteps ? <Button key="theme-next" label="›" plain onPress={() => tune($, step(era, 1), 'person')} /> : null}
         </Box>
         <Box key="themes-tools" flexDirection="row" gap="xs" alignItems="center">
-          <Button key="row-guide" label="All themes" onPress={() => openGuide($)} />
-          <Button
-            key="row-sound"
-            label={hasClips ? 'Sound: on' : 'Sound: off'}
-            variant={hasClips ? 'primary' : undefined}
-            onPress={() => setSound($, !hasClips)}
-          />
+          <Button key="row-guide" label="All themes" plain onPress={() => openGuide($)} />
+          <Button key="row-sound" label={hasClips ? 'Sound on' : 'Sound off'} plain onPress={() => setSound($, !hasClips)} />
           {hasClips ? (
-            <Select key="row-volume" label="Volume" options={VOLUME_OPTIONS} value={volumeStep(level).value} onSelect={value => void setVolume($, value)} />
+            <Select key="row-volume" options={VOLUME_OPTIONS} value={volumeStep(level).value} onSelect={value => void setVolume($, value)} />
           ) : null}
         </Box>
       </Box>

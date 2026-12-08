@@ -27,7 +27,7 @@ sounds, and the scene keeps the real time on a clock of its own.
   Sending plays the theme's send sound, and when an answer arrives a short phrase in its
   voice follows. When Claude asks you something (a question, a plan to approve) the phrase
   lilts upward; stopping a reply winds it down like a tape; a failed reply plays it low and
-  muffled. Typing is silent. No voices, no ambience, no tool noises. **Sound: on** in
+  muffled. Typing is silent. No voices, no ambience, no tool noises. **Sound on** in
   the row above the prompt box turns all of it off and back on, and **Volume** sets it to
   Quiet, Medium, Loud or Full; both are kept for your next session.
 - **Rotate.** Optional: the theme moves to the next one in its category on its own, every 10, 6
