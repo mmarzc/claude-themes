@@ -14,10 +14,10 @@ sounds, and the scene keeps the real time on a clock of its own.
 
 ## What it does
 
-- **Backdrop.** A full-window scene for each theme, with no frosting over it. Its landmarks
-  and furniture stand in the margins either side of the chat, and the art behind the chat
-  calms down so the text stays easy to read. The side art fits any window, from square to
-  ultra-wide. Motion is kept to what would really move there, like a record turning or a
+- **Backdrop.** A full-window scene for each theme. Its landmarks and furniture stand in the
+  margins either side of the chat, and a soft veil behind the chat and prompt keeps the text
+  easy to read. Scenes crop to fill the window and never stretch; the side art fits any
+  window, from tall to ultra-wide. Motion is kept to what would really move there, like a record turning or a
   flag in the wind. City and landscape skies follow the time of day, and every scene shows
   the real time somewhere: a station clock, a tower dial, a departures board.
 - **Light and dark.** Every theme has both, and follows the system setting.
@@ -36,6 +36,12 @@ sounds, and the scene keeps the real time on a clock of its own.
   me, Rotate, Sounds and Souvenir.
 - **Souvenir.** A card from the theme you're on with this session's prompts, tool calls,
   failures and minutes. Save it as an SVG into `walnut-souvenirs/` in the project.
+
+## Where it shows
+
+The full look (scene, veil, picker row) draws in local chats in the desktop app's Code tab.
+A terminal, a Remote Control view and cloud chats don't draw backdrops. A new chat's session
+starts with its first message, so a theme picked before then is kept and appears as you send.
 
 ## Controls
 

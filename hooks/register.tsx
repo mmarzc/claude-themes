@@ -134,6 +134,10 @@ const surprise = (era: Era): Era => {
 let lastTuneAt = 0
 let startedAt = 0
 
+// The veil behind the chat and prompt: a light blur, about a third opaque.
+const GLASS_BLUR = 12
+const GLASS_OPACITY = 0.32
+
 const play = async ($: EngineInterface, asset: string, gain = 1) => {
   if (await read($, clips)) {
     const level = await read($, volume)
@@ -208,8 +212,9 @@ const flip = async ($: EngineInterface, work: () => Promise<unknown>) => {
 const setLook = async ($: EngineInterface, era: Era) => {
   const base: ThemeSetArgs = {
     colors: era.colors,
-    // No frosting: the scene is part of the whole window.
-    backdrop: { scene: era.id, glass: { ...era.glass, blur: 0, opacity: safeOpacity(era.glass.opacity) } },
+    // A soft, steady veil behind the chat and the prompt: it keeps that area calm and readable
+    // even while the app holds the scene's moving pass still (a slow machine, Reduce Motion).
+    backdrop: { scene: era.id, glass: { ...era.glass, blur: GLASS_BLUR, opacity: safeOpacity(Math.max(era.glass.opacity ?? 0, GLASS_OPACITY)) } },
     // A one-mode station (an always-night city) holds the app in that mode while it is on.
     ...(era.scheme === undefined ? {} : { overrideColorScheme: era.scheme }),
   }
@@ -263,6 +268,12 @@ const tune = async ($: EngineInterface, era: Era, how: 'start' | 'person' | 'dri
 
   await remember($, era.id)
   if (how !== 'person') {
+    return
+  }
+
+  if (startedAt === 0) {
+    // A new chat's session starts with its first message; the pick is kept and shows then.
+    $.ui.toast(`${era.label} will show when you send your first message`)
     return
   }
 
