@@ -2,20 +2,20 @@ import type { ThemeBackdropGlass, ThemeColors, ThemeSound, ThemeStyle } from 'cl
 
 import type { Live } from './live.js'
 
-/** The receiver's bands: each groups stations of one kind. */
+/** The categories: each groups themes of one kind. */
 export type Band = 'decades' | 'cinema' | 'cities' | 'world' | 'studio'
 
-// One station on the receiver: everything a theme changes about the session.
+// One theme: everything it changes about the session.
 export type Era = {
   /** File, scene and sound id, such as 'e1920' or 'tokyo'. */
   id: string
-  /** Which band the station is on; decades when absent. */
+  /** Which category the theme is in; decades when absent. */
   band?: Band
   /** The decade, such as '1920s'. */
   label: string
   /** The tuner chip, such as '20s' or 'Y2K'. */
   short: string
-  /** The station's name, such as 'Gramophone Deco'. */
+  /** The theme's name, such as 'Gramophone Deco'. */
   name: string
   /** The backdrop scene: one SVG string. */
   scene: string
@@ -26,9 +26,9 @@ export type Era = {
   /** `makeColors(...).problems`: no line may start with "Desktop won't paint". */
   problems: string[]
   /**
-   * A station made for one mode only, such as an always-night city: the app shows that mode
-   * while the station is on, whatever the person's own setting (`overrideColorScheme`), so the
-   * scene and the words stay matched. Absent, the station follows the person's light or dark mode.
+   * A theme made for one mode only, such as an always-night city: the app shows that mode
+   * while the theme is on, whatever the person's own setting (`overrideColorScheme`), so the
+   * scene and the words stay matched. Absent, the theme follows the person's light or dark mode.
    */
   scheme?: 'light' | 'dark'
   /** How the conversation's rows look in this decade. */
@@ -37,10 +37,6 @@ export type Era = {
   sound?: ThemeSound
   /** How much the desktop frosts its panels over the scene. */
   glass: ThemeBackdropGlass
-  /** Retired: ignored, and removed once no station sets it. */
-  water?: unknown
-  /** Retired: ignored, and removed once no station sets it. */
-  trace?: unknown
   /**
    * A clock layer: a transparent SVG over the scene showing the real time on the scene's own
    * clock, redrawn once a minute (live.ts). Absent where the scene has no clock.
@@ -49,7 +45,7 @@ export type Era = {
   /**
    * A sky layer: an SVG of the scene's own 1600x1000 view, drawn behind the scene's art in
    * place of the scene's `<g id="sky"/>` mark and redrawn once a minute from the time where
-   * the station is (`state.local`), so the light follows the day: dawn, day, dusk, night
+   * the theme is (`state.local`), so the light follows the day: dawn, day, dusk, night
    * (live.ts `daylight`). The hour sets the colour of the light; the light or dark mode still
    * sets how bright it is, so the words stay readable either way. Whatever the scene draws
    * under the mark is its sky for the program guide, and if the layer fails.
@@ -58,7 +54,7 @@ export type Era = {
   /**
    * The program guide's thumbnail: a small SVG miniature of the scene (viewBox 0 0 320 200,
    * at most 4,000 characters, light and dark, no motion). Absent, the guide draws a card in
-   * the station's colors.
+   * the theme's colors.
    */
   thumb?: string
   /**

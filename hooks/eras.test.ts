@@ -8,7 +8,7 @@ import { DAY, IDLE, SAMPLE, daylight, mix } from './live.js'
 import { safeStyle } from './limits.js'
 import { ADDRESS, BAD_COMMENT, BARE_AMPERSAND, FORBIDDEN, miniature, refusal, structure } from './drawable.js'
 
-// Pictographs and dingbats: the receiver shows none. (The music note ♪ is a text glyph.)
+// Pictographs and dingbats: the themes show none. (The music note ♪ is a text glyph.)
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2700}-\u{27BF}\u{2600}-\u{2669}\u{266B}-\u{26FF}\u{2B50}\u{2B55}]/u
 // A transform attribute on a fitting group would be overridden by the window-fitting rules.
 const PINNED = /<g class="(?:L|R|T|B|LT|LB|RT|RB)"[^>]*\stransform=/
@@ -162,7 +162,7 @@ for (const era of ERAS) {
 
   const thumb = era.thumb
   if (thumb !== undefined) {
-    test(`${era.label} guide thumbnail is a small drawable miniature`, async () => {
+    test(`${era.label} gallery picture is a small drawable miniature`, async () => {
       drawable(thumb, 4200)
       expect(thumb).toContain('viewBox="0 0 320 200"')
       expect(thumb).not.toContain('@keyframes')
@@ -170,7 +170,7 @@ for (const era of ERAS) {
   }
 }
 
-test('the program guide and souvenir cards stay small and clean for every station', async () => {
+test('the gallery pictures and souvenir cards stay small and clean for every theme', async () => {
   const session = {
     date: '3 DEC 2026',
     from: '09:00',
@@ -181,7 +181,7 @@ test('the program guide and souvenir cards stay small and clean for every statio
     tools: 64,
     errors: 2,
     tally: { read: 20, shell: 14, edit: 18, web: 6, agent: 2, other: 4 },
-    stations: 5,
+    themes: 5,
   }
   for (const era of ERAS) {
     drawable(guideOf(era, 'Band', true), 9000)
@@ -189,7 +189,7 @@ test('the program guide and souvenir cards stay small and clean for every statio
   }
 })
 
-test('every station has its own id and chip', async () => {
+test('every theme has its own id and chip', async () => {
   expect(new Set(ERAS.map(era => era.id)).size).toBe(ERAS.length)
   expect(new Set(ERAS.map(era => era.short)).size).toBe(ERAS.length)
 })

@@ -1,4 +1,4 @@
-// City clocks: the time where each real-place station is, worked out from UTC with each
+// City clocks: the time where each real-place theme is, worked out from UTC with each
 // region's daylight-saving rule, so it needs no time-zone database.
 
 type Rule = 'none' | 'us' | 'eu'
@@ -14,7 +14,7 @@ const JAPAN: Zone = { offset: 9, rule: 'none' }
 const ITALY: Zone = { offset: 1, rule: 'eu' }
 const US_EAST: Zone = { offset: -5, rule: 'us' }
 
-/** The stations that are real places, by id. */
+/** The themes that are real places, by id. */
 export const ZONES: Readonly<Record<string, Zone>> = {
   tokyo: JAPAN,
   kyoto: JAPAN,
@@ -63,7 +63,7 @@ const summer = (utc: number, zone: Zone): boolean => {
 const hhmm = (date: Date): string =>
   `${String(date.getUTCHours()).padStart(2, '0')}:${String(date.getUTCMinutes()).padStart(2, '0')}`
 
-/** The time at a station's city, 'HH:MM', or undefined where it is not a real place. */
+/** The time at a theme's city, 'HH:MM', or undefined where it is not a real place. */
 export const cityTime = (id: string, utc: number): string | undefined => {
   const zone = ZONES[id]
   if (zone === undefined) {

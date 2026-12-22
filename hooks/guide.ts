@@ -1,10 +1,9 @@
-// The program guide: one small picture per station in the Radio pane. A station's own
-// thumbnail where it has one; otherwise a clean card in its colors and type. The station on
-// air gets an ON AIR lamp in its corner.
+// The gallery: one small picture per theme. A theme's own thumbnail where it has one;
+// otherwise a clean card in its colors and type. The theme on screen is marked in its corner.
 
 import type { Era } from './era.js'
 
-/** A station's paper, ink and accent in one mode. */
+/** A theme's paper, ink and accent in one mode. */
 export type Inks = { paper: string; ink: string; accent: string; danger: string }
 
 const FALLBACK = {
@@ -12,7 +11,7 @@ const FALLBACK = {
   dark: { paper: '#1c1a17', ink: '#f2efe8', accent: '#e07a3a', danger: '#e2604c' },
 }
 
-/** The station's message colors: what its cards are printed in. */
+/** The theme's message colors: what its cards are printed in. */
 export const inksOf = (era: Era, mode: 'light' | 'dark'): Inks => {
   const c = era.colors.inputs[mode] ?? era.colors.inputs.light ?? {}
   const base = FALLBACK[mode]
@@ -33,7 +32,7 @@ const FONTS: Record<string, string> = {
   cursive: "'Snell Roundhand','Apple Chancery',cursive",
 }
 
-/** The CSS font stack of the station's headings. */
+/** The CSS font stack of the theme's headings. */
 export const fontOf = (era: Era): string => {
   const heading = era.style.Heading
   const family = heading !== undefined && !Array.isArray(heading) ? heading.fontFamily?.[0] : undefined
@@ -54,7 +53,7 @@ export const inkRules = (era: Era): string => {
   return `${rules(l)}@media (prefers-color-scheme:dark){${rules(d)}}`
 }
 
-// A gentle sine along the card's foot: the receiver's signal, in the station's accent.
+// A gentle sine along the card's foot: in the theme's accent.
 const signal = (y: number, from: number, to: number): string => {
   let d = ''
   for (let x = from; x <= to; x += 4) {
@@ -65,7 +64,7 @@ const signal = (y: number, from: number, to: number): string => {
   return d
 }
 
-/** A clean card for a station with no thumbnail of its own. */
+/** A clean card for a theme with no thumbnail of its own. */
 export const cardOf = (era: Era, band: string): string => {
   const label = xml(era.label)
   const size = Math.min(34, Math.floor(272 / Math.max(1, label.length * 0.58)))
@@ -84,20 +83,19 @@ export const cardOf = (era: Era, band: string): string => {
   )
 }
 
-const LAMP =
-  `<g><rect x="228" y="12" width="80" height="21" rx="10.5" fill="#0b0b0b" fill-opacity=".64"/>` +
-  `<circle cx="242" cy="22.5" r="7" fill="#ff5b3a" fill-opacity=".22"/><circle cx="242" cy="22.5" r="4" fill="#ff5b3a"/>` +
-  `<circle cx="240.8" cy="21.3" r="1.3" fill="#ffffff" fill-opacity=".7"/>` +
-  `<text x="253" y="26.4" font-family="'Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.6" fill="#ffffff">ON AIR</text></g>`
+// The mark on the theme in use: a check in a disc, readable on any picture.
+const MARK =
+  '<g><circle cx="296" cy="24" r="13" fill="#0b0b0b" fill-opacity=".72"/>' +
+  '<path d="M290 24.4l4.3 4.3 8-8.6" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>'
 
-/** The station's guide picture, with the ON AIR lamp when it is the one playing. */
-export const guideOf = (era: Era, band: string, isOnAir: boolean): string => {
+/** A theme's gallery picture, marked when it is the one on screen. */
+export const guideOf = (era: Era, band: string, isCurrent: boolean): string => {
   const picture = era.thumb ?? cardOf(era, band)
-  if (!isOnAir) {
+  if (!isCurrent) {
     return picture
   }
 
   const end = picture.lastIndexOf('</svg>')
 
-  return end < 0 ? picture : picture.slice(0, end) + LAMP + picture.slice(end)
+  return end < 0 ? picture : picture.slice(0, end) + MARK + picture.slice(end)
 }

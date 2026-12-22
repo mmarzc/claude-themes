@@ -1,7 +1,7 @@
 {
   "name": "themes-for-claude",
-  "version": "0.3.0",
-  "description": "A theme radio for the Claude desktop app: 29 illustrated themes in five categories (decades, cinema, cities, world and other), each with its own full-window scene, palette, message styles, sounds and a real-time clock.",
+  "version": "0.4.0",
+  "description": "29 illustrated themes for the Claude desktop app in five categories (decades, cinema, cities, world and other), each with its own full-window scene, palette, message styles, sounds and a real-time clock.",
   "types": "./types/index.d.ts",
   "license": "MIT",
   "author": {

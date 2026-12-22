@@ -1,5 +1,5 @@
 // The desktop app's limits on a look's message styles. A look with one number out of range
-// is refused whole, so every station's styles pass through here on the way to the app:
+// is refused whole, so every theme's styles pass through here on the way to the app:
 // each number is held to its range, the same way the app would want it written.
 
 import type { ThemeStyle } from 'claude-code'

@@ -1,7 +1,8 @@
-// The session souvenir: a card printed in the station's colors and type that sums up the
+// The session souvenir: a card printed in the theme's colors and type that sums up the
 // session, shaped like what that place would hand you: a boarding pass at the airport, a
 // trade confirmation on the floor, a QSL card from a decade's radio, a postcard from a city.
 
+import { pad } from './live.js'
 import type { ToolFamily } from '../types'
 import type { Era } from './era.js'
 import { fontOf, inkRules, xml } from './guide.js'
@@ -13,7 +14,7 @@ export type Session = {
   /** When the session started and now, 'HH:MM'. */
   from: string
   to: string
-  /** The time at the station's city, where it is one. */
+  /** The time at the theme's city, where it is one. */
   local?: string
   minutes: number
   turns: number
@@ -21,8 +22,8 @@ export type Session = {
   errors: number
   /** Tool calls this session by family. */
   tally: Readonly<Record<ToolFamily, number>>
-  /** How many stations were tuned this session. */
-  stations: number
+  /** How many themes were shown this session. */
+  themes: number
 }
 
 type Kind = 'qsl' | 'ticket' | 'folio' | 'postcard' | 'report' | 'trade' | 'pass' | 'log'
@@ -52,7 +53,6 @@ const kindOf = (era: Era): Kind => {
   }
 }
 
-const pad = (value: number, width: number) => String(Math.max(0, Math.floor(value))).padStart(width, '0')
 
 const span = (minutes: number) => (minutes >= 60 ? `${Math.floor(minutes / 60)} h ${pad(minutes % 60, 2)} m` : `${minutes} min`)
 
@@ -69,7 +69,7 @@ const layoutOf = (kind: Kind, era: Era, s: Session): Layout => {
           ['Departs', s.from],
           ['Arrives', s.to],
           ['Flight', `WS ${pad(s.turns, 3)}`],
-          ['Gate', `${pad(s.stations, 2)}`],
+          ['Gate', `${pad(s.themes, 2)}`],
           ['Flight time', span(s.minutes)],
         ],
         stubLabel: 'Seat',
@@ -247,7 +247,7 @@ const ornament = (kind: Kind, s: Session): string => {
   )
 }
 
-/** The souvenir card: a 640 x 400 SVG in the station's colors and type. */
+/** The souvenir card: a 640 x 400 SVG in the theme's colors and type. */
 export const souvenirOf = (era: Era, band: string, s: Session): string => {
   const kind = kindOf(era)
   const lay = layoutOf(kind, era, s)
@@ -295,7 +295,7 @@ export const souvenirOf = (era: Era, band: string, s: Session): string => {
     `<text class="i m" x="492" y="${kind === 'postcard' ? 244 : 112}" font-size="${lay.stubValue.length > 5 ? 22 : 34}" font-weight="700">${xml(lay.stubValue)}</text>` +
     `<text class="i" x="492" y="${kind === 'postcard' ? 270 : 140}" font-size="8.5" letter-spacing="1.4" opacity=".55">${xml(band.toUpperCase())}</text>` +
     ornament(kind, s) +
-    `<text class="i" x="616" y="372" font-size="7.5" letter-spacing="1.6" text-anchor="end" opacity=".45">CLAUDE THEMES RECEIVER</text>` +
+    `<text class="i" x="616" y="372" font-size="7.5" letter-spacing="1.6" text-anchor="end" opacity=".45">CLAUDE THEMES</text>` +
     `</svg>`
   )
 }

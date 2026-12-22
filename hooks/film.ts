@@ -11,9 +11,11 @@
 // - Room for a panel. The scene spans the whole window, but a sidebar (or a pane on the
 //   right) covers part of it, and the chat column is centred in what is left. The column's
 //   two gutters then differ by the panel's width, so the side art on the covered side slides
-//   out from under the panel to the visible edge, and what lay behind the column closes up to
-//   make room (it is calmed by the lane anyway). With no panel the gutters match and nothing
-//   moves.
+//   out from under the panel to the visible edge. Each half of the scene only ever slides,
+//   never stretches: the two halves cross over behind the words, where the lane has calmed
+//   them, and the strip left behind the frosted panel mirrors the art beside it.
+// - A steady column. The prompt box is gone while a question or an approval takes its place;
+//   the pass remembers where it was, so the lane stays and the scene does not jump.
 // - A fixed fine grain and a soft lens falloff toward the corners, so the vector scene
 //   reads like a photograph of real things. The grain never shimmers.
 //
@@ -24,6 +26,10 @@ import {
   clamp,
   composer,
   dot,
+  dt,
+  exp,
+  first,
+  fresh,
   floor,
   int,
   length,
@@ -53,6 +59,15 @@ const v = values({
 // How far past the prompt box's sides the lane reaches, and how softly it ends, in points.
 const PAD = 8
 const EDGE = 85
+// The chat column's usual width in points, for a window that has not shown a prompt box yet.
+const COLUMN = 530
+// Where a gutter is this narrow (its width over the window's height) the side art reaches
+// under the words: the lane strengthens from the first to the second, up to CALM.
+const ROOMY = 0.3
+const TIGHT = 0.17
+const CALM = 0.94
+// The mode speck's reach from the middle, in scene units: a little past the speck itself.
+const SPECK = 3
 // The lane's tone in light mode is never darker than this, and in dark mode never lighter
 // (luma, 0 to 1), so the theme's text and muted text keep their contrast over it.
 const LIGHT_FLOOR = 0.74
@@ -99,30 +114,34 @@ const mode: Buffer = buffer({ size: [1, 1] }, () => {
   return vec4(lit, lit, lit, 1)
 })
 
-// Where in the scene a point across the window comes from, 0 to 1. A sidebar shows as the
-// left gutter being wider than the right by its width (a right-hand pane, the other way):
-// that side's art moves over by the difference, and the stretch behind the column takes up
-// the change, so the picture stays whole and joins up at both edges of the column.
-const across = (u: number, hasBox: number): number => {
-  const left = composer.x
-  const right = composer.z
-  // A few points of difference is the app's own spacing, not a panel: only a gap past
-  // about 6% of the window counts, eased in so nothing jumps.
-  const gap = left - (1 - right)
-  const shift = hasBox * clamp(gap, 0, 0.45) * smoothstep(0.03, 0.06, gap)
-  const back = hasBox * clamp(-gap, 0, 0.45) * smoothstep(0.03, 0.06, -gap)
-  const through = clamp((u - left) / max(right - left, 0.05), 0, 1)
-  const middle = mix(left - shift, right + back, through)
+// The column's two sides, 0 to 1, kept from frame to frame: the prompt box's while there is
+// one, and where it last was while something else has its place. A change eases in over
+// about a tenth of a second, so a panel opening slides the art instead of snapping it.
+const column: Buffer = buffer({ size: [1, 1], float: 32 }, () => {
+  const was = column.at(vec2(0, 0))
+  const hasBox = composer.z > composer.x + 0.05
+  const isKnown = was.y > was.x + 0.05
+  const half = min((COLUMN * 0.5) / max(size.x, 1), 0.46)
+  const now = hasBox ? vec2(composer.x, composer.z) : isKnown ? was.xy : vec2(0.5 - half, 0.5 + half)
+  const ease = first || fresh || !isKnown ? 1 : 1 - exp(-dt / 0.07)
 
-  return u < left ? u - shift : u > right ? u + back : middle
+  return vec4(vec2(mix(was.xy, now, ease)), 0, 1)
+})
+
+// The scene at a point, with the mode speck painted over in the lane's tone.
+const sceneAt = (u: number, y: number, safe: vec3): vec3 => {
+  const k = max(size.x / 1600, size.y / 1000)
+  const isSpeck = step(abs(u - 0.5) * size.x, SPECK * k) * step(abs(y - 0.5) * size.y, SPECK * k)
+
+  return vec3(mix(scene.sample(vec2(u, y)).rgb, safe, isSpeck))
 }
 
 const film = picture(p => {
   const x = p.point.x
-  const hasBox = composer.z > composer.x + 0.05 ? 1 : 0
-  const left = composer.x * size.x - PAD
-  const right = composer.z * size.x + PAD
-  const inLane = smoothstep(left - EDGE, left, x) * smoothstep(right + EDGE, right, x) * hasBox
+  const sides = column.at(vec2(0, 0))
+  const left = sides.x * size.x - PAD
+  const right = sides.y * size.x + PAD
+  const inLane = smoothstep(left - EDGE, left, x) * smoothstep(right + EDGE, right, x)
 
   // The row's own tone, unless it strays far from the wall's.
   const row = rows.sample(vec2(0.5, p.uv.y)).rgb
@@ -139,12 +158,23 @@ const film = picture(p => {
   const lowered = vec3(tone * min(1, DARK_CEILING / lum))
   const safe = vec3(mix(lowered, lifted, isLight))
 
-  // The speck itself is painted over with the lane's tone.
-  const k = max(size.x / 1600, size.y / 1000)
-  const onMark = step(abs(p.point.x - size.x * 0.5), 5 * k) * step(abs(p.point.y - size.y * 0.5), 5 * k)
+  // A sidebar shows as the left gutter being wider than the right by its width (a right-hand
+  // pane, the other way). A few points is the app's own spacing, not a panel: only a gap past
+  // about 6% of the window counts, eased in so nothing jumps.
+  const gap = sides.x - (1 - sides.y)
+  const slideLeft = clamp(gap, 0, 0.45) * smoothstep(0.03, 0.06, gap)
+  const slideRight = clamp(-gap, 0, 0.45) * smoothstep(0.03, 0.06, -gap)
+  const fromLeft = clamp(abs(p.uv.x - slideLeft), 0, 1)
+  const fromRight = clamp(1 - abs(1 - (p.uv.x + slideRight)), 0, 1)
+  const middle = (sides.x + sides.y) * 0.5
+  const reach = max((sides.y - sides.x) * 0.25, 0.01)
+  const over = smoothstep(middle - reach, middle + reach, p.uv.x)
+  const seen = vec3(mix(sceneAt(fromLeft, p.uv.y, safe), sceneAt(fromRight, p.uv.y, safe), over))
 
-  const seen = vec3(mix(scene.sample(vec2(clamp(across(p.uv.x, hasBox), 0, 1), p.uv.y)).rgb, safe, onMark))
-  const calm = vec3(mix(seen, safe, v.lane * inLane))
+  // The narrower gutter says how crowded the column is.
+  const gutter = (min(sides.x - slideLeft, 1 - sides.y - slideRight) * size.x) / max(size.y, 1)
+  const lane = v.lane * mix(1, max(CALM / max(v.lane, 0.5), 1), smoothstep(ROOMY, TIGHT, gutter) * step(0.01, v.lane))
+  const calm = vec3(mix(seen, safe, min(lane, 1) * inLane))
 
   // The lens: darker toward the corners only, measured in the window's own proportions.
   const off = vec2((p.uv.x - 0.5) * (size.x / size.y), p.uv.y - 0.5)
@@ -154,4 +184,4 @@ const film = picture(p => {
   return vec4(vec3(calm * lens + grit), 1)
 })
 
-export default shader({ fps: 30, passes: [rows, wall, mode, film] })
+export default shader({ fps: 30, passes: [rows, wall, mode, column, film] })

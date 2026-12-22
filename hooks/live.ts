@@ -4,15 +4,13 @@
 // inside .L sits exactly on the scene's left-hand art at any window size. It shows nothing
 // from the chat: the scenes are backgrounds, not dashboards.
 
-import type { ToolFamily } from '../types'
-
 /** What a live layer is drawn from: the time. */
 export type Live = {
   /** The person's own time, 'HH:MM'. */
   clock: string
   /**
-   * The time where the station is, 'HH:MM': Tokyo's in Tokyo, Paris's in Paris. The same as
-   * `clock` for a station that is not a real place. Draw it on the city's own clock.
+   * The time where the theme is, 'HH:MM': Tokyo's in Tokyo, Paris's in Paris. The same as
+   * `clock` for a theme that is not a real place. Draw it on the city's own clock.
    */
   local: string
 }
@@ -72,29 +70,6 @@ export const hand = (time: string, which: 'hour' | 'minute'): number => {
   const [h, m] = hm(time)
   return which === 'hour' ? ((h % 12) + m / 60) * 30 : m * 6
 }
-
-/**
- * Text made safe for a scene: only letters, digits, spaces and . _ : / @ + - , stay;
- * trimmed to `max` characters.
- */
-export const safe = (text: string, max = 24): string =>
-  text
-    .replace(/[^A-Za-z0-9 ._:/@+,-]/g, '')
-    .slice(0, max)
-    .trim()
-
-/**
- * Retired: scenes show no chat activity any more. Kept only so stations still being rebuilt
- * keep loading; remove once no station imports it.
- */
-export const VERB: Readonly<Record<string, string>> = {}
-
-/** Retired with VERB: a number rounded to `digits` places, without trailing zeros. */
-export const num = (value: number, digits = 2): string => String(Number(value.toFixed(digits)))
-
-/** Retired with VERB: what a station used to draw from the chat's log. */
-export type LogEntry = { family: ToolFamily; target: string; isError: boolean }
-export type { ToolFamily }
 
 /** A number with leading zeros: pad(7, 3) is '007'. */
 export const pad = (value: number, width: number): string => String(Math.max(0, Math.floor(value))).padStart(width, '0')
