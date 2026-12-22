@@ -9,12 +9,12 @@ trademark of Anthropic.
 
 <table>
 <tr>
-<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/tokyo-dark.jpg"><img src="docs/themes/tokyo-light.jpg" alt="Tokyo theme scene"></picture><br>Tokyo</td>
-<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/kyoto-dark.jpg"><img src="docs/themes/kyoto-light.jpg" alt="Rural Japan theme scene"></picture><br>Rural Japan</td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/nyc-dark.jpg"><img src="docs/themes/nyc-light.jpg" alt="New York theme scene"></picture><br>New York</td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/sf-dark.jpg"><img src="docs/themes/sf-light.jpg" alt="San Francisco theme scene"></picture><br>San Francisco</td>
 </tr>
 <tr>
-<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/e1950-dark.jpg"><img src="docs/themes/e1950-light.jpg" alt="1950s theme scene"></picture><br>1950s</td>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/paris-dark.jpg"><img src="docs/themes/paris-light.jpg" alt="Paris theme scene"></picture><br>Paris</td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/e1980-dark.jpg"><img src="docs/themes/e1980-light.jpg" alt="1980s theme scene"></picture><br>1980s</td>
 </tr>
 </table>
 
