@@ -4,6 +4,22 @@ A theme mod for the Claude desktop app. Tune through 29 themes in five categorie
 re-themes the whole window with its own illustrated scene, palette, message styles and
 sounds, and the scene keeps the real time on a clock of its own.
 
+An unofficial fan project. It is not made, endorsed or supported by Anthropic; Claude is a
+trademark of Anthropic.
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/tokyo-dark.jpg"><img src="docs/themes/tokyo-light.jpg" alt="Tokyo theme scene"></picture><br>Tokyo</td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/kyoto-dark.jpg"><img src="docs/themes/kyoto-light.jpg" alt="Rural Japan theme scene"></picture><br>Rural Japan</td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/e1950-dark.jpg"><img src="docs/themes/e1950-light.jpg" alt="1950s theme scene"></picture><br>1950s</td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/paris-dark.jpg"><img src="docs/themes/paris-light.jpg" alt="Paris theme scene"></picture><br>Paris</td>
+</tr>
+</table>
+
+[See all 29 themes](#all-the-themes)
+
 | Category | Themes |
 | --- | --- |
 | Decades | 1920s Gramophone Deco · 1930s Streamline Bakelite · 1940s Valve Wireless · 1950s Atomic Jukebox · 1960s Light Show Lounge · 1970s Walnut Synth · 1980s Neon Boombox · 1990s Disc Player · 2000s Liquid Chrome |
@@ -20,7 +36,8 @@ sounds, and the scene keeps the real time on a clock of its own.
   window, from tall to ultra-wide. Motion is kept to what would really move there, like a record turning or a
   flag in the wind. City and landscape skies follow the time of day, and every scene shows
   the real time somewhere: a station clock, a tower dial, a departures board.
-- **Light and dark.** Every theme has both, and follows the system setting.
+- **Light and dark.** Every theme follows the system setting, except Cyberpunk and Market
+  Terminal, which are always dark.
 - **Message styles.** Your messages, Claude's replies and tool calls become objects of the
   theme: ivory tickets, telegrams, cassette labels, wax tablets, departure slips.
 - **Each theme sounds like itself.** Changing theme plays its jingle and controls click.
@@ -92,3 +109,90 @@ credential for github.com on your machine (an SSH key, or `gh auth login` then
   `walnut-souvenirs/<theme>-<date>-<time>.svg` into the current project. Nothing is written
   otherwise. Add `walnut-souvenirs/` to the project's `.gitignore` if you don't want the cards
   committed.
+
+## All the themes
+
+These are the scenes on their own, without the chat that sits in the middle. They show the
+light or dark version to match your GitHub setting.
+
+### Decades
+
+<table>
+<tr>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/e1920-dark.jpg"><img src="docs/themes/e1920-light.jpg" alt="1920s theme scene"></picture><br>1920s</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/e1930-dark.jpg"><img src="docs/themes/e1930-light.jpg" alt="1930s theme scene"></picture><br>1930s</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/e1940-dark.jpg"><img src="docs/themes/e1940-light.jpg" alt="1940s theme scene"></picture><br>1940s</td>
+</tr>
+<tr>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/e1950-dark.jpg"><img src="docs/themes/e1950-light.jpg" alt="1950s theme scene"></picture><br>1950s</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/e1960-dark.jpg"><img src="docs/themes/e1960-light.jpg" alt="1960s theme scene"></picture><br>1960s</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/e1970-dark.jpg"><img src="docs/themes/e1970-light.jpg" alt="1970s theme scene"></picture><br>1970s</td>
+</tr>
+<tr>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/e1980-dark.jpg"><img src="docs/themes/e1980-light.jpg" alt="1980s theme scene"></picture><br>1980s</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/e1990-dark.jpg"><img src="docs/themes/e1990-light.jpg" alt="1990s theme scene"></picture><br>1990s</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/e2000-dark.jpg"><img src="docs/themes/e2000-light.jpg" alt="2000s theme scene"></picture><br>2000s</td>
+</tr>
+</table>
+
+### Cinema
+
+<table>
+<tr>
+<td width="33%"><img src="docs/themes/neon-dark.jpg" alt="Cyberpunk theme scene"><br>Cyberpunk</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/wilds-dark.jpg"><img src="docs/themes/wilds-light.jpg" alt="Alien Jungle theme scene"></picture><br>Alien Jungle</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/orbit-dark.jpg"><img src="docs/themes/orbit-light.jpg" alt="Deep Space theme scene"></picture><br>Deep Space</td>
+</tr>
+<tr>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/hotel-dark.jpg"><img src="docs/themes/hotel-light.jpg" alt="Grand Hotel theme scene"></picture><br>Grand Hotel</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/dunes-dark.jpg"><img src="docs/themes/dunes-light.jpg" alt="Desert Planet theme scene"></picture><br>Desert Planet</td>
+</tr>
+</table>
+
+### Cities
+
+<table>
+<tr>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/tokyo-dark.jpg"><img src="docs/themes/tokyo-light.jpg" alt="Tokyo theme scene"></picture><br>Tokyo</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/nyc-dark.jpg"><img src="docs/themes/nyc-light.jpg" alt="New York theme scene"></picture><br>New York</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/miami-dark.jpg"><img src="docs/themes/miami-light.jpg" alt="Miami theme scene"></picture><br>Miami</td>
+</tr>
+<tr>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/sf-dark.jpg"><img src="docs/themes/sf-light.jpg" alt="San Francisco theme scene"></picture><br>San Francisco</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/london-dark.jpg"><img src="docs/themes/london-light.jpg" alt="London theme scene"></picture><br>London</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/singapore-dark.jpg"><img src="docs/themes/singapore-light.jpg" alt="Singapore theme scene"></picture><br>Singapore</td>
+</tr>
+<tr>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/paris-dark.jpg"><img src="docs/themes/paris-light.jpg" alt="Paris theme scene"></picture><br>Paris</td>
+</tr>
+</table>
+
+### World
+
+<table>
+<tr>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/kyoto-dark.jpg"><img src="docs/themes/kyoto-light.jpg" alt="Rural Japan theme scene"></picture><br>Rural Japan</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/ancientrome-dark.jpg"><img src="docs/themes/ancientrome-light.jpg" alt="Ancient Rome theme scene"></picture><br>Ancient Rome</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/rome-dark.jpg"><img src="docs/themes/rome-light.jpg" alt="Modern Rome theme scene"></picture><br>Modern Rome</td>
+</tr>
+<tr>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/riviera-dark.jpg"><img src="docs/themes/riviera-light.jpg" alt="Coastal Italy theme scene"></picture><br>Coastal Italy</td>
+</tr>
+</table>
+
+### Other
+
+<table>
+<tr>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/lab-dark.jpg"><img src="docs/themes/lab-light.jpg" alt="Laboratory theme scene"></picture><br>Laboratory</td>
+<td width="33%"><img src="docs/themes/market-dark.jpg" alt="Market Terminal theme scene"><br>Market Terminal</td>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/departures-dark.jpg"><img src="docs/themes/departures-light.jpg" alt="Airport theme scene"></picture><br>Airport</td>
+</tr>
+<tr>
+<td width="33%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/themes/observatory-dark.jpg"><img src="docs/themes/observatory-light.jpg" alt="Observatory theme scene"></picture><br>Observatory</td>
+</tr>
+</table>
+
+## License
+
+[MIT](LICENSE)

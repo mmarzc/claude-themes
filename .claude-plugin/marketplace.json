@@ -1,5 +1,13 @@
 {
   "name": "claude-themes",
-  "owner": { "name": "mmarzc" },
-  "plugins": [{ "name": "themes-for-claude", "source": "./" }]
+  "owner": {
+    "name": "mmarzc"
+  },
+  "plugins": [
+    {
+      "name": "themes-for-claude",
+      "source": "./"
+    }
+  ],
+  "description": "Illustrated themes for the Claude desktop app."
 }
